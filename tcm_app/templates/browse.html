@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="h4">{{ what|capitalize }}</h1>
+  <form class="d-flex mb-3" role="search">
+    <input class="form-control me-2" type="search" placeholder="Suchen…" name="q" value="{{ q }}">
+    <button class="btn btn-outline-primary" type="submit">Suchen</button>
+  </form>
+  <div class="list-group">
+    {% if what == 'symptome' %}
+      {% for r in rows %}
+        <a class="list-group-item list-group-item-action" href="{{ url_for('symptom_detail', sid=r['id']) }}">{{ r['name'] }}</a>
+      {% endfor %}
+    {% elif what == 'vitalpilze' %}
+      {% for r in rows %}
+        <a class="list-group-item list-group-item-action" href="{{ url_for('vitalpilz_detail', vid=r['id']) }}">{{ r['name'] }}</a>
+      {% endfor %}
+    {% elif what == 'meridianpunkte' %}
+      {% for r in rows %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <a class="me-2" href="{{ url_for('meridianpunkt_detail', mpid=r['id']) }}">{{ r['code'] }}{% if r['named'] %} – {{ r['named'] }}{% endif %}</a>
+          </div>
+          <div class="ms-2 small">
+            {% if r['mid'] %}<a class="me-3" href="{{ url_for('meridian_detail', mid=r['mid']) }}">Meridian</a>{% endif %}
+            <a href="{{ url_for('symptome_by_meridianpunkt', mpid=r['id']) }}">Symptome</a>
+          </div>
+        </div>
+      {% endfor %}
+    {% elif what == 'qigong' %}
+      {% for r in rows %}
+        <div class="list-group-item">{{ r['name'] }}</div>
+      {% endfor %}
+    {% else %}
+      {% for r in rows %}
+        <div class="list-group-item">{{ r['name'] }}</div>
+      {% endfor %}
+    {% endif %}
+  </div>
+{% endblock %}

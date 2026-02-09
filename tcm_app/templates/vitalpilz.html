@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="h4">{{ vp['Name'] }}</h1>
+  {% if vp['DtBezeichnung'] %}<div class="text-muted mb-2">{{ vp['DtBezeichnung'] }}</div>{% endif %}
+  <div class="row g-3">
+    <div class="col-12 col-md-6">
+      <img src="{{ url_for('static', filename='images/' + (vp['Bild'] or 'placeholder.png')) }}" class="img-fluid rounded border" alt="{{ vp['Name'] }}" onerror="this.src='{{ url_for('static', filename='images/placeholder.png') }}'">
+    </div>
+    <div class="col-12 col-md-6">
+      {% if vp['Pilzart'] %}<div><strong>Pilzart:</strong> {{ vp['Pilzart'] }}</div>{% endif %}
+      {% if vp['Eigenschaften'] %}<div class="mt-2"><strong>Eigenschaften:</strong><br>{{ vp['Eigenschaften'] }}</div>{% endif %}
+      {% if vp['Verwendung'] %}<div class="mt-2"><strong>Verwendung:</strong><br>{{ vp['Verwendung'] }}</div>{% endif %}
+      {% if vp['Indikation'] %}<div class="mt-2"><strong>Indikation:</strong><br>{{ vp['Indikation'] }}</div>{% endif %}
+      {% if vp['WeitereBeschreibung'] %}<div class="mt-2"><strong>Weitere Beschreibung:</strong><br>{{ vp['WeitereBeschreibung'] }}</div>{% endif %}
+    </div>
+  </div>
+  <hr>
+  <h2 class="h6">Verknüpfte Symptome</h2>
+  <ul class="mb-0">
+    {% for s in symptoms %}
+      <li><a href="{{ url_for('symptom_detail', sid=s['SymptomID']) }}">{{ s['Name'] }}</a></li>
+    {% else %}<li class="text-muted">Keine</li>{% endfor %}
+  </ul>
+{% endblock %}

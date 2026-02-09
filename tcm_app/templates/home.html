@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="row mb-3"><div class="col-12">
+    <form class="d-flex" role="search">
+      <input class="form-control me-2" type="search" placeholder="Symptom suchen…" name="q" value="{{ q }}">
+      <button class="btn btn-outline-primary" type="submit">Suchen</button>
+    </form>
+  </div></div>
+  <div class="list-group">
+    {% for s in symptoms %}
+      <a class="list-group-item list-group-item-action" href="{{ url_for('symptom_detail', sid=s['SymptomID'] if s.get else s['SymptomID']) }}">{{ s['Name'] if s.get else s['Name'] }}</a>
+    {% endfor %}
+  </div>
+{% endblock %}

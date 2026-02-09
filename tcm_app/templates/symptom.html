@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="h4">{{ sym['Name'] }}</h1>
+  {% if sym['Einordnung'] %}<p class="text-muted">{{ sym['Einordnung'] }}</p>{% endif %}
+
+  <div class="row g-4">
+    <div class="col-12">
+      <h2 class="h5">Vitalpilze</h2>
+      <ul class="mb-0">
+        {% for vp in vps %}
+          <li><a href="{{ url_for('vitalpilz_detail', vid=vp['VitalpilzeID']) }}">{{ vp['Name'] }}</a></li>
+        {% else %}
+          <li class="text-muted">Keine Zuordnung</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="col-12">
+      <h2 class="h5">Meridianpunkte</h2>
+      <ul class="mb-0">
+        {% for mp in mps %}
+          <li><a href="{{ url_for('meridianpunkt_detail', mpid=mp['MeridianPunktID']) }}">{{ mp['Code'] }}</a></li>
+        {% else %}
+          <li class="text-muted">Keine Zuordnung</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="col-12">
+      <h2 class="h5">Qigong</h2>
+      <ul class="mb-0">
+        {% for q in qgs %}
+          <li><a href="{{ url_for('qigong_detail', qid=q['QigongID']) }}">{{ q['Name'] }}</a></li>
+        {% else %}
+          <li class="text-muted">Keine Zuordnung</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="col-12">
+      <h2 class="h5">Weidinger Tee/Kräuter</h2>
+      <ul class="mb-0">
+        {% for t in teas %}<li>{{ t['Name'] }}</li>{% else %}<li class="text-muted">Keine</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="col-12">
+      <h2 class="h5">Nahrung / Nahrungsergänzung</h2>
+      <ul class="mb-0">
+        {% for n in foods %}<li>{{ n['Name'] }}</li>{% else %}<li class="text-muted">Keine</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="col-12">
+      <h2 class="h5">Weitere Maßnahmen</h2>
+      <ul class="mb-0">
+        {% for m in meas %}<li>{{ m['Name'] }}</li>{% else %}<li class="text-muted">Keine</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endblock %}

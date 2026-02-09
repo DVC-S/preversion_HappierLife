@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="h4">{{ qg['Name'] }}</h1>
+  {% if qg['Einordnung'] %}<div class="text-muted mb-2">{{ qg['Einordnung'] }}</div>{% endif %}
+  {% if qg['Beschreibung'] %}<div class="mb-2"><strong>Beschreibung:</strong><br>{{ qg['Beschreibung'] }}</div>{% endif %}
+  <hr>
+  <h2 class="h6">Verknüpfte Symptome</h2>
+  <ul class="mb-0">
+    {% for s in symptoms %}
+      <li><a href="{{ url_for('symptom_detail', sid=s['SymptomID']) }}">{{ s['Name'] }}</a></li>
+    {% else %}<li class="text-muted">Keine</li>{% endfor %}
+  </ul>
+{% endblock %}

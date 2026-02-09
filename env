@@ -1,0 +1,4 @@
+FLASK_SECRET_KEY=set-a-strong-secret
+ADMIN_PASSWORD=admin
+TOKEN_TTL_DAYS=7
+PORT=5000

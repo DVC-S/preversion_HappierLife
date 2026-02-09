@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="h4">{{ mer['Name'] }}</h1>
+  <div class="row g-2">
+    {% for k, label in {
+      'ChinName':'Chinesischer Name','YinYang':'Yin/Yang','HandFuss':'Hand/Fuß','Anfangspunkt':'Anfangspunkt','AnfangspunktBeschreibung':'Anfangspunkt (Beschreibung)',
+      'Flussrichtung':'Flussrichtung','Endpunkt':'Endpunkt','EndpunktBeschreibung':'Endpunkt (Beschreibung)','OptimaleZeit':'Optimale Zeit','Wirkung':'Wirkung','Indikation':'Indikation','Emotion':'Emotion','IndikationAllgemein':'Indikation (allgemein)','WirkungAllgemein':'Wirkung (allgemein)'
+    }.items() %}
+      {% if mer[k] %}
+      <div class="col-12"><strong>{{ label }}:</strong><br>{{ mer[k] }}</div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <hr>
+  <h2 class="h6">Punkte dieses Meridians</h2>
+  <ul class="mb-3">
+    {% for p in punkte %}
+      <li><a href="{{ url_for('meridianpunkt_detail', mpid=p['MeridianPunktID']) }}">{{ p['Code'] }}{% if p['NameDeutsch'] %} – {{ p['NameDeutsch'] }}{% endif %}</a></li>
+    {% else %}<li class="text-muted">Keine Punkte erfasst</li>{% endfor %}
+  </ul>
+  <h2 class="h6">Verknüpfte Symptome</h2>
+  <ul class="mb-0">
+    {% for s in symptoms %}
+      <li><a href="{{ url_for('symptom_detail', sid=s['SymptomID']) }}">{{ s['Name'] }}</a></li>
+    {% else %}<li class="text-muted">Keine</li>{% endfor %}
+  </ul>
+{% endblock %}

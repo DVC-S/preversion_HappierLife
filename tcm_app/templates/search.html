@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="h4">Fuzzy-Suche</h1>
+  <form class="d-flex mb-3" role="search">
+    <input class="form-control me-2" type="search" placeholder="Begriff(e) eingeben…" name="q" value="{{ q }}">
+    <button class="btn btn-outline-primary" type="submit">Suchen</button>
+  </form>
+  {% if q %}
+  <div class="row g-3">
+    <div class="col-12 col-lg-6"><div class="card"><div class="card-body">
+      <h2 class="h6">Symptome <span class="text-muted small">(Fuzzy)</span></h2>
+      <ul class="mb-0">
+        {% for r in results['symptome'] %}
+          <li><a href="{{ url_for('symptom_detail', sid=r['SymptomID']) }}">{{ r['Name'] }}</a> <span class="text-muted small">({{ '%.2f'|format(r.get('lev', 0)) }})</span></li>
+        {% else %}<li class="text-muted">Keine Treffer</li>{% endfor %}
+      </ul>
+    </div></div></div>
+
+    <div class="col-12 col-lg-6"><div class="card"><div class="card-body">
+      <h2 class="h6">Vitalpilze <span class="text-muted small">(Fuzzy)</span></h2>
+      <ul class="mb-0">
+        {% for r in results['vitalpilze'] %}
+          <li><a href="{{ url_for('vitalpilz_detail', vid=r['VitalpilzeID']) }}">{{ r['Name'] }}</a>{% if r['DtBezeichnung'] %} <span class="text-muted">— {{ r['DtBezeichnung'] }}</span>{% endif %} <span class="text-muted small">({{ '%.2f'|format(r.get('lev', 0)) }})</span></li>
+        {% else %}<li class="text-muted">Keine Treffer</li>{% endfor %}
+      </ul>
+    </div></div></div>
+
+    <div class="col-12 col-lg-6"><div class="card"><div class="card-body">
+      <h2 class="h6">Meridianpunkte <span class="text-muted small">(Fuzzy)</span></h2>
+      <ul class="mb-0">
+        {% for r in results['meridianpunkte'] %}
+          <li><a href="{{ url_for('meridianpunkt_detail', mpid=r['MeridianPunktID']) }}">{{ r['Code'] }}</a> <span class="text-muted small">({{ '%.2f'|format(r.get('lev', 0)) }})</span></li>
+        {% else %}<li class="text-muted">Keine Treffer</li>{% endfor %}
+      </ul>
+    </div></div></div>
+
+    <div class="col-12 col-lg-6"><div class="card"><div class="card-body">
+      <h2 class="h6">Qigong <span class="text-muted small">(Fuzzy)</span></h2>
+      <ul class="mb-0">
+        {% for r in results['qigong'] %}
+          <li><a href="{{ url_for('qigong_detail', qid=r['QigongID']) }}">{{ r['Name'] }}</a> <span class="text-muted small">({{ '%.2f'|format(r.get('lev', 0)) }})</span></li>
+        {% else %}<li class="text-muted">Keine Treffer</li>{% endfor %}
+      </ul>
+    </div></div></div>
+  </div>
+  {% endif %}
+{% endblock %}

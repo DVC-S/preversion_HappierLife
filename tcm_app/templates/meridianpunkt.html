@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="h4">{{ mp['Code'] }}{% if mp['NameDeutsch'] %} – {{ mp['NameDeutsch'] }}{% endif %}</h1>
+  {% if mer %}<div class="mb-2">Meridian: <a href="{{ url_for('meridian_detail', mid=mer['MeridianID']) }}">{{ mer['Name'] }}</a></div>{% endif %}
+  <div class="row g-2">
+    {% if mp['Lokalisation'] %}<div class="col-12"><strong>Lokalisation:</strong><br>{{ mp['Lokalisation'] }}</div>{% endif %}
+    {% if mp['Wirkung'] %}<div class="col-12"><strong>Wirkung:</strong><br>{{ mp['Wirkung'] }}</div>{% endif %}
+    {% if mp['Indikationen'] %}<div class="col-12"><strong>Indikationen:</strong><br>{{ mp['Indikationen'] }}</div>{% endif %}
+    {% if mp['AnwendungHinweise'] %}<div class="col-12"><strong>Anwendung & Hinweise:</strong><br>{{ mp['AnwendungHinweise'] }}</div>{% endif %}
+  </div>
+  <hr>
+  <h2 class="h6">Verknüpfte Symptome</h2>
+  <ul class="mb-0">
+    {% for s in symptoms %}
+      <li><a href="{{ url_for('symptom_detail', sid=s['SymptomID']) }}">{{ s['Name'] }}</a></li>
+    {% else %}<li class="text-muted">Keine</li>{% endfor %}
+  </ul>
+{% endblock %}
