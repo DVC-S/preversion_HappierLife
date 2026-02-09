@@ -4,7 +4,9 @@ from datetime import datetime, timedelta
 from flask import Flask, g, render_template, request, redirect, url_for, session, abort
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-DB_PATH = os.path.join(BASE_DIR, '..', 'data', 'tcm.db')
+# Default database filename; can be overridden by setting the TCM_DB_FILE env var
+DB_FILENAME = os.environ.get('TCM_DB_FILE', 'tcm_v5.db')
+DB_PATH = os.path.join(BASE_DIR, '..', 'data', DB_FILENAME)
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('FLASK_SECRET_KEY', 'dev-secret-change-me')
