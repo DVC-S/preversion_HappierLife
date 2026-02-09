@@ -5,7 +5,7 @@ from flask import Flask, g, render_template, request, redirect, url_for, session
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 # Default database filename; can be overridden by setting the TCM_DB_FILE env var
-DB_FILENAME = os.environ.get('TCM_DB_FILE', 'tcm_v5.db')
+DB_FILENAME = os.environ.get('TCM_DB_FILE', 'tcm.db')
 DB_PATH = os.path.join(BASE_DIR, '..', 'data', DB_FILENAME)
 
 app = Flask(__name__)
